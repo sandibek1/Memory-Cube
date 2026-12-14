@@ -1,0 +1,24 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "android": "2.2091",
+    "android64": "2.2091",
+    "win": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "sandibek1.memorycubes",
+  "name": "Memory Cubes",
+  "version": "v1.0.0",
+  "developer": "Blu3Balled",
+  "description": "Remember the cubes and press them in the same order! Mini-game in the menu!",
+  "repository": "https://github.com/kaskelen/MemoryCubes",
+  "tags": ["game", "mini-game", "offline"],
+  "dependencies": [
+    {
+      "id": "geode.node-ids",
+      "version": ">=v1.25.1",
+      "importance": "required"
+    }
+  ]
+}
