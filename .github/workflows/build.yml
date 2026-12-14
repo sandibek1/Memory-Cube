@@ -1,0 +1,31 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - platform: Android32
+            builder: android
+          - platform: Android64
+            builder: android
+          - platform: Windows
+            builder: windows
+    name: ${{ matrix.config.platform }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          platform: ${{ matrix.config.platform }}
+          builder: ${{ matrix.config.builder }}
+          combine: true
