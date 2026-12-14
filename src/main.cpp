@@ -20,17 +20,23 @@ public:
     bool init() override {
         if (!CCLayer::init()) return false;
         auto winSize = CCDirector::sharedDirector()->getWinSize();
+        float cx = winSize.width / 2;
+        float cy = winSize.height / 2;
 
-        auto bg = CCLayerColor::create(ccc4(0, 0, 0, 180));
+        // Темный фон, чтобы текст было видно
+        auto bg = CCLayerColor::create(ccc4(0, 0, 0, 220));
         this->addChild(bg);
 
-        m_scoreLabel = CCLabelBMFont::create("Score: 0", "bigFont.fnt");
-        m_scoreLabel->setPosition({winSize.width / 2, winSize.height - 60});
-        this->addChild(m_scoreLabel);
-
+        // Текст вверху, далеко от кубиков
         auto title = CCLabelBMFont::create("Remember the cubes!", "goldFont.fnt");
-        title->setPosition({winSize.width / 2, winSize.height - 110});
+        title->setScale(0.8f);
+        title->setPosition({cx, winSize.height - 35});
         this->addChild(title);
+
+        m_scoreLabel = CCLabelBMFont::create("Score: 0", "bigFont.fnt");
+        m_scoreLabel->setScale(0.7f);
+        m_scoreLabel->setPosition({cx, winSize.height - 70});
+        this->addChild(m_scoreLabel);
 
         auto menu = CCMenu::create();
         menu->setPosition({0, 0});
@@ -38,25 +44,33 @@ public:
 
         ccColor3B colors[4] = {ccc3(255,0,0), ccc3(0,100,255), ccc3(0,255,0), ccc3(255,255,0)};
 
+        // Кубики МЕНЬШЕ и дальше от текста
         for (int i = 0; i < 4; i++) {
             auto spr = CCSprite::create("GJ_button_01.png");
             spr->setColor(colors[i]);
-            spr->setScale(1.5f);
+            spr->setScale(0.9f);
             auto btn = CCMenuItemSpriteExtra::create(spr, this, menu_selector(MemoryGameLayer::onCube));
             btn->setTag(i);
-            btn->setPosition({winSize.width / 2 - 90 + (i % 2) * 180, winSize.height / 2 + 60 - (i / 2) * 140});
+            // Компактная сетка 2x2 по центру
+            float x = cx - 70 + (i % 2) * 140;
+            float y = cy + 45 - (i / 2) * 110;
+            btn->setPosition({x, y});
             menu->addChild(btn);
             m_buttons.push_back(btn);
         }
 
+        // START внизу, не перекрывает кубики
         auto startSpr = ButtonSprite::create("START");
+        startSpr->setScale(0.8f);
         auto startBtn = CCMenuItemSpriteExtra::create(startSpr, this, menu_selector(MemoryGameLayer::onStart));
-        startBtn->setPosition({winSize.width / 2, 80});
+        startBtn->setPosition({cx, 45});
         menu->addChild(startBtn);
 
+        // Крестик в углу
         auto closeSpr = CCSprite::createWithSpriteFrameName("GJ_closeBtn_001.png");
+        closeSpr->setScale(0.8f);
         auto closeBtn = CCMenuItemSpriteExtra::create(closeSpr, this, menu_selector(MemoryGameLayer::onClose));
-        closeBtn->setPosition({winSize.width - 30, winSize.height - 30});
+        closeBtn->setPosition({winSize.width - 25, winSize.height - 25});
         menu->addChild(closeBtn);
 
         return true;
@@ -83,8 +97,8 @@ public:
             auto btn = m_buttons[m_sequence[i]];
             btn->runAction(CCSequence::create(
                 CCDelayTime::create(delay),
-                CCScaleTo::create(0.2f, 2.0f),
-                CCScaleTo::create(0.2f, 1.5f),
+                CCScaleTo::create(0.2f, 1.2f),
+                CCScaleTo::create(0.2f, 0.9f),
                 nullptr
             ));
             delay += 0.7f;
@@ -105,7 +119,7 @@ public:
         int idx = btn->getTag();
         m_playerInput.push_back(idx);
 
-        btn->runAction(CCSequence::create(CCScaleTo::create(0.1f, 1.8f), CCScaleTo::create(0.1f, 1.5f), nullptr));
+        btn->runAction(CCSequence::create(CCScaleTo::create(0.1f, 1.1f), CCScaleTo::create(0.1f, 0.9f), nullptr));
 
         int pos = (int)m_playerInput.size() - 1;
         if (m_playerInput[pos] != m_sequence[pos]) {
