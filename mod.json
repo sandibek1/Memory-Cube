@@ -12,8 +12,8 @@
   "version": "v1.0.1",
   "developer": "sandibek1",
   "description": "Remember the cubes and press them in the same order! Mini-game in the menu!",
-  "repository": "https://github.com/sandibek1/MemoryCubes",
-  "tags": ["game", "mini-game", "offline"],
+  "repository": "https://github.com/sandibek1/Memory-Cube",
+  "tags": ["offline", "interface"],
   "dependencies": {
     "geode.node-ids": {
       "version": ">=v1.25.1",
