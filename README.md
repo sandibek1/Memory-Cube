@@ -22,6 +22,6 @@ Remember the cubes and press them in the same order.
 - Works in the main menu
 - No internet needed
 
-## Developer
+## Credits
 
 Blu3Balled
